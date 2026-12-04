@@ -1,0 +1,5 @@
+# GMK Group Website
+
+موقع مجموعة GMK — صفحة واحدة ثنائية اللغة (عربي/إنجليزي) مع نموذج طلب يرسل إلى info@gmkll.com.
+
+يُنشر عبر GitHub Pages.
