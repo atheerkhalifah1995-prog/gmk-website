@@ -6,19 +6,20 @@
 <title>GMK Group | Global Trade</title>
 <meta name="description" content="GMK Group — international trading of energy, grains, sugar, sunflower oil, fertilizers, steel and cement, plus project finance.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, international, calm — a commodity house, not a startup
    IDEA: a shipping manifest / trade route chart: lanes, ports, cargo lines
    PICTURE: live trade-route chart over the port at dusk; each product a cargo card
-   COLOUR and TYPE: GMK red #e3262b on graphite and paper white; IBM Plex Sans Arabic + Manrope
+   COLOUR and TYPE: GMK red #e3262b on graphite and paper white; Cairo + Manrope
    LAYOUT: full-bleed hero, product manifest grid, order builder as the working core */
 :root{color-scheme:light dark;--bg:light-dark(#f5f4f1,#0d0e10);--panel:light-dark(#ffffff,#16171a);--ink:light-dark(#141518,#ecebe7);--mute:light-dark(#5d6067,#9a9ca3);--line:light-dark(#e3e1dc,#26282c);--red:#e3262b;--red2:#ff4b4f;--deep:#0d0e10}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","Manrope",system-ui,sans-serif;overflow-x:clip}
-html[lang=en] body{font-family:"Manrope","IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Cairo","Manrope",system-ui,sans-serif;overflow-x:clip}
+html[lang=en] body{font-family:"Manrope","Cairo",system-ui,sans-serif;line-height:1.6}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.45}html[lang=ar] .hero h1{line-height:1.38}html[lang=ar] .quote,html[lang=ar] p{line-height:1.9}html[lang=ar] .stats span{display:block;line-height:1.6;margin-top:6px}html[lang=ar] .card h3{line-height:1.5}html[lang=ar] .tag,html[lang=ar] .btn{line-height:1.4}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
 h2{font-size:clamp(30px,4vw,48px)}p{margin:0}
 a{color:inherit}img{display:block;max-width:100%}
