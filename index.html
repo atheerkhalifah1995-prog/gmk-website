@@ -455,19 +455,12 @@ let lastOk=false;
 function done(ok){lastOk=ok;const l=L[lang],t=text();$('#cartView').hidden=true;const v=$('#doneView');v.hidden=false;
  v.innerHTML=`<div class="ok"><div class="tick">${ok?'✓':'✉'}</div><h3 style="justify-content:center">${ok?l.okT:l.failT}</h3><p class="sub" style="margin:8px 0 14px">${ok?l.okP:l.failP}</p><pre id="sum">${esc(t)}</pre><div class="acts">${ok?'':`<a class="btn red" href="mailto:${ORDER_EMAIL}?subject=${encodeURIComponent('Order '+st.ref)}&body=${encodeURIComponent(t)}">${l.mail}</a>`}<button class="btn line2" type="button" id="cp">${l.copy}</button><button class="btn line2" type="button" id="nw">${l.newO}</button></div><p class="sub" style="margin-top:12px" dir="ltr">${ORDER_EMAIL}</p></div>`}
 
-function mail(g){const m={_subject:`طلب جديد ${st.ref} | ${g('co')} | ${st.items[0].p}${st.items.length>1?` +${st.items.length-1}`:''}`,_template:'table',_replyto:g('em')};
- const d=new Date(),add=(k,v)=>{if(v)m[k]=v};
- add('الرقم المرجعي / Reference',st.ref);add('تاريخ الطلب / Order date',[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-'));
- st.items.forEach((x,k)=>add(`المنتج ${k+1} / Product ${k+1}`,[x.p,`${Number(x.q).toLocaleString('en-US')} ${x.u}`,x.t,x.s].filter(Boolean).join(' | ')));
- add('شرط التسليم / Incoterm',g('inco'));add('الوجهة / Destination',g('port'));add('طريقة الدفع / Payment',g('pay'));add('أول شحنة / First shipment',g('date'));
- add('الشركة / Company',g('co'));add('المسؤول / Contact',g('nm'));add('البريد / Email',g('em'));add('الهاتف / Phone',g('ph'));add('الدولة / Country',g('ct'));add('صفة المشتري / Buyer type',g('role'));add('ملاحظات / Notes',g('notes'));return m}
-
 async function send(){const l=L[lang],e=$('#err2');e.textContent='';
  if(!st.items.length){e.textContent=l.need;return}
  const g=k=>$('#'+k).value.trim();if(!g('co')||!g('nm')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('em'))){e.textContent=l.fields;$('#co').scrollIntoView({behavior:'smooth',block:'center'});return}
  const b=$('#send');b.disabled=true;b.textContent=l.sending;let ok=false;
  try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),12000);
-  const r=await fetch(ENDPOINT,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(mail(g))});
+  const r=await fetch(ENDPOINT,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'New order '+st.ref+' — '+g('co'),_template:'box',_replyto:g('em'),reference:st.ref,order:text(),company:g('co'),name:g('nm'),email:g('em'),phone:g('ph'),country:g('ct')})});
   clearTimeout(to);const j=await r.json().catch(()=>({}));ok=r.ok&&(j.success===true||j.success==='true')}catch(x){ok=false}
  b.disabled=false;b.textContent=T[lang].send??T.ar.send;done(ok)}
 
