@@ -107,11 +107,11 @@ html[dir=rtl] .hero::after{background:linear-gradient(270deg,#071a12f2 0%,#071a1
 .tkr iframe{display:block;border:0;width:100%!important;color-scheme:light}
 /* The widget draws grey bars until its prices arrive and tells the page nothing. Contrast turns those bars black like the row; TradingView's logo (left in Arabic, right in English) is left as it is. */
 .tkr::before,.tkr::after{content:"";position:absolute;inset-block:0;pointer-events:none;-webkit-backdrop-filter:contrast(1.8);backdrop-filter:contrast(1.8)}
-.tkr::before{left:0;width:6px}.tkr::after{left:38px;right:0}
-html[dir=ltr] .tkr::before{left:auto;right:0}html[dir=ltr] .tkr::after{left:0;right:38px}
+.tkr::before{left:0;width:8px}.tkr::after{left:36px;right:0}
+html[dir=ltr] .tkr::before{left:auto;right:0}html[dir=ltr] .tkr::after{left:0;right:36px}
 /* Names of the goods, shown while the widget loads */
-.tkw{position:absolute;z-index:1;inset-block:0;left:38px;right:0;display:flex;align-items:center;justify-content:center;direction:rtl;background:#000;color:#f3d98f;font-size:clamp(12px,3.5vw,15px);white-space:nowrap;transition:opacity .5s,visibility .5s;pointer-events:none}
-html[dir=ltr] .tkw{left:0;right:38px;direction:ltr}
+.tkw{position:absolute;z-index:1;inset-block:0;left:36px;right:0;display:flex;align-items:center;justify-content:center;direction:rtl;background:#000;color:#f3d98f;font-size:clamp(12px,3.5vw,15px);white-space:nowrap;transition:opacity .5s,visibility .5s;pointer-events:none}
+html[dir=ltr] .tkw{left:0;right:36px;direction:ltr}
 .tkr.on .tkw{opacity:0;visibility:hidden}
 .tkn{direction:rtl;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 4px;padding-block:6px;font-size:13px;line-height:1.6;color:#f4ead2cc}
 html[dir=ltr] .tkn{direction:ltr}
