@@ -112,6 +112,7 @@ html[dir=ltr] .tkr::before{left:auto;right:0}html[dir=ltr] .tkr::after{left:0;ri
 /* Names of the goods, shown while the widget loads */
 .tkw{position:absolute;z-index:1;inset-block:0;left:36px;right:0;display:flex;align-items:center;justify-content:center;direction:rtl;background:#000;color:#f3d98f;font-size:clamp(12px,3.5vw,15px);white-space:nowrap;transition:opacity .5s,visibility .5s;pointer-events:none}
 html[dir=ltr] .tkw{left:0;right:36px;direction:ltr}
+.tkr.done::before,.tkr.done::after{display:none}
 .tkr.on .tkw{opacity:0;visibility:hidden}
 .tkn{direction:rtl;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 4px;padding-block:6px;font-size:13px;line-height:1.6;color:#f4ead2cc}
 html[dir=ltr] .tkn{direction:ltr}
@@ -556,10 +557,11 @@ const draw=()=>{if(shown===root.lang)return;shown=root.lang;const en=shown==='en
   const w=document.createElement('div');w.className='tradingview-widget-container__widget';
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';s.async=true;s.onerror=off;
   s.textContent=JSON.stringify({symbols:r.map(x=>({proName:x[0],description:x[en?2:1]})),showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'regular',locale:en?'en':'ar_AE',largeChartUrl:'https://gmkooo.com/'});
-  c.append(w,s);rows[i].classList.remove('on');rows[i].lastChild.replaceWith(c)});
+  c.append(w,s);rows[i].classList.remove('on','done');rows[i].lastChild.replaceWith(c)});
  timer=setTimeout(off,20000)};
-/* The widget's first message says its frame is up; the prices follow. Row 2 needs longer. */
-addEventListener('message',e=>rows.forEach((r,i)=>{const f=r.querySelector('iframe');if(f&&f.contentWindow===e.source)setTimeout(()=>{if(f.isConnected)r.classList.add('on')},i?3000:900)}));
+/* The widget's first message says its frame is up; the prices follow. Row 2 needs longer.
+   The contrast layer goes after 15 s, so a phone does not redraw it for as long as the strip moves. */
+addEventListener('message',e=>rows.forEach((r,i)=>{const f=r.querySelector('iframe');if(f&&f.contentWindow===e.source){const add=(c,t)=>setTimeout(()=>{if(f.isConnected)r.classList.add(c)},t);add('on',i?3000:900);add('done',15000)}}));
 draw();new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['lang']});
 /* A click on a price opens gmkooo.com/?tvwidgetsymbol=...: take the visitor to the order form. */
 if(new URLSearchParams(location.search).has('tvwidgetsymbol'))addEventListener('load',()=>document.getElementById('order').scrollIntoView());
