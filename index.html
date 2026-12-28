@@ -102,9 +102,9 @@ html[dir=rtl] .hero::after{background:linear-gradient(270deg,#071a12f2 0%,#071a1
 <style>
 /* Moving price strip, top of the hero */
 .tk{position:absolute;inset-inline:0;top:76px;z-index:1;background:#071a12a8;backdrop-filter:blur(10px);border-block:1px solid #d4af3780;direction:ltr}
-.tkr{height:46px;overflow:hidden}.tkr+.tkr{border-top:1px solid #d4af3733}
+.tkr{height:46px;overflow:hidden;border-bottom:1px solid #d4af3733}
 .tkr iframe{display:block;border:0;width:100%!important;color-scheme:light}
-.tkn{direction:rtl;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding-block:7px;border-top:1px solid #d4af3733;font-size:13px;line-height:1.6;color:#f4ead2cc}
+.tkn{direction:rtl;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;padding-block:7px;font-size:13px;line-height:1.6;color:#f4ead2cc}
 html[dir=ltr] .tkn{direction:ltr}
 .tkn a{color:#f3d98f}
 .hero.hastk .hgrid{padding-top:246px}
@@ -541,7 +541,7 @@ const draw=()=>{if(shown===root.lang)return;shown=root.lang;const en=shown==='en
  R.forEach((r,i)=>{const c=document.createElement('div');c.className='tradingview-widget-container';
   const w=document.createElement('div');w.className='tradingview-widget-container__widget';
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';s.async=true;s.onerror=off;
-  s.textContent=JSON.stringify({symbols:r.map(x=>({proName:x[0],description:x[en?2:1]})),showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'compact',locale:en?'en':'ar_AE',largeChartUrl:'https://gmkooo.com/'});
+  s.textContent=JSON.stringify({symbols:r.map(x=>({proName:x[0],description:x[en?2:1]})),showSymbolLogo:true,colorTheme:'dark',isTransparent:true,displayMode:'regular',locale:en?'en':'ar_AE',largeChartUrl:'https://gmkooo.com/'});
   c.append(w,s);document.getElementById('tk'+(i+1)).replaceChildren(c)});
  timer=setTimeout(off,20000)};
 draw();new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:['lang']});
