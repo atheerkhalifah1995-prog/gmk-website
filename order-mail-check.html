@@ -1,4 +1,0 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Order mail check</title>
-<label>Payload <textarea id="p" rows="8" cols="80"></textarea></label><button id="b">Send test</button><pre id="o"></pre>
-<script>document.getElementById('b').onclick=async()=>{const o=document.getElementById('o');o.textContent='waiting';const t=Date.now();
-try{const r=await fetch('https://formsubmit.co/ajax/info@gmkooo.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:document.getElementById('p').value});o.textContent=r.status+' '+(Date.now()-t)+'ms '+(await r.text()).slice(0,600)}catch(e){o.textContent='ERR '+(Date.now()-t)+'ms '+e}}</script></html>
