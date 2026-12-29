@@ -112,3 +112,7 @@ footer a{text-decoration:none}footer a:hover{color:#f3d98f}footer nav{display:fl
 .qa .bn{box-shadow:0 0 0 1px var(--line)}
 
 .wmk{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px #d4af3759;margin-bottom:clamp(36px,5vw,60px)}
+
+/* gold wordmark straight on the dark header, no box */
+.nav .logo img{height:54px;width:auto;background:none;padding:0;border-radius:0;box-shadow:none}
+@media(max-width:380px){.nav .logo img{height:48px}}
