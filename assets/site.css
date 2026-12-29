@@ -29,12 +29,11 @@ header{position:fixed;inset-inline:0;top:0;z-index:50;background:#0d2b1ff2;box-s
 .nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .burger{display:none;width:44px;height:44px;border:0;background:#ffffff14;border-radius:12px;color:#fff;font-size:18px;cursor:pointer}
 @media(max-width:980px){.links{position:fixed;top:76px;inset-inline:0;flex-direction:column;background:var(--deep);padding:12px max(5vw,18px) 22px;display:none}.links.open{display:flex}.links a{font-size:17px}.burger{display:block;margin-inline-start:auto}.nav .btn{display:none}}
-/* hero: emerald field with the sector's photograph on the far half */
-.hero{position:relative;color:#fff;background:#071a12;padding-top:76px;overflow:hidden;isolation:isolate}
-.hero>img{position:absolute;inset-block:76px 0;inset-inline-end:0;width:58%;height:calc(100% - 76px);object-fit:cover;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071a12 42%,#071a12d9 58%,#071a1233 100%)}
-html[dir=rtl] .hero::after{background:linear-gradient(270deg,#071a12 42%,#071a12d9 58%,#071a1233 100%)}
-.hin{padding-block:clamp(34px,5vw,72px) clamp(28px,4vw,52px)}
+/* hero: the sector's banner, whole, then its title and actions */
+.hero{position:relative;color:#fff;background:#071a12;padding-top:76px}
+.hbn{padding-top:clamp(16px,2.4vw,30px)}.hbn .bn{width:min(100%,max(620px,calc((100svh - 76px - 130px)*16/9)));margin-inline:auto}
+@media(min-width:761px){.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+.hin{padding-block:clamp(22px,3vw,40px) clamp(28px,4vw,52px)}
 .crumb{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:#ffffffa6;margin-bottom:22px}.crumb a{text-decoration:none}.crumb a:hover{color:#f3d98f}
 .hero h1{font-size:clamp(32px,4.6vw,58px);max-width:14em}
 .hero .lede{color:#ffffffd1;font-size:clamp(16px,1.5vw,19px);max-width:34em;margin-top:16px}
@@ -44,7 +43,7 @@ html[dir=rtl] .hero::after{background:linear-gradient(270deg,#071a12 42%,#071a12
 .facts div{padding:18px 0 0;padding-inline-end:16px}
 .facts b{display:block;font:800 clamp(20px,2.2vw,28px)/1.25 Manrope,Cairo,sans-serif;color:#f3d98f}
 .facts span{font-size:14px;color:#ffffffbf;display:block;line-height:1.6}
-@media(max-width:760px){.hero>img{position:static;width:100%;height:210px}.hero::after{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .btn{width:100%}}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cta .btn{width:100%}}
 /* grades: a manifest, one line per cargo */
 .gh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:44px;padding-bottom:12px;border-bottom:2px solid var(--gold)}
 .gh h3{font-size:22px}.gh span{font-size:14px;color:var(--mute);flex:none}
@@ -107,3 +106,6 @@ footer a{text-decoration:none}footer a:hover{color:#f3d98f}footer nav{display:fl
 .ln summary::-webkit-details-marker{display:none}.ln summary::after{content:"+";font:700 18px/1 Manrope,sans-serif}.ln[open] summary::after{content:"–"}
 .ln summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .ln p{line-height:1.85;color:#ffffffbf;max-width:95ch;margin:4px 0 14px}
+.qh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 36px;align-items:center}@media(max-width:980px){.qh{grid-template-columns:minmax(0,1fr)}}
+.tbn{margin-top:28px}
+.qa .bn{box-shadow:0 0 0 1px var(--line)}

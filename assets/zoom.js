@@ -1,0 +1,4 @@
+/* Opens a banner image large. Without this script the link simply opens the image file. */
+(()=>{let d;document.addEventListener('click',e=>{const a=e.target.closest('a[data-zoom]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||!window.HTMLDialogElement)return;e.preventDefault();
+if(!d){d=document.createElement('dialog');d.className='lb';d.innerHTML='<div class="pan"><img alt=""></div><button type="button"></button>';document.body.append(d);d.addEventListener('click',x=>{if(x.target.tagName!='IMG')d.close()});d.addEventListener('close',()=>{document.documentElement.style.overflow='';d.back&&d.back.focus({preventScroll:true})})}
+const i=d.querySelector('img');i.src=a.href;i.alt=a.querySelector('img').alt;d.setAttribute('aria-label',i.alt);d.querySelector('button').textContent=document.documentElement.lang=='en'?'Close':'إغلاق';d.back=a;document.documentElement.style.overflow='hidden';d.showModal();d.querySelector('.pan').scrollTo(0,0)})})();

@@ -1,0 +1,15 @@
+/* banner images: always whole, tap to enlarge */
+.bn{position:relative;display:block;border-radius:14px;overflow:hidden;background:#f4f6f5;box-shadow:0 0 0 1px #d4af3766,0 24px 60px -30px #000c;cursor:zoom-in}
+.bn img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.bn span{position:absolute;bottom:10px;right:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#071a12d9;color:#f3d98f;opacity:0;transition:opacity .25s}
+.bn span svg{width:18px;height:18px}
+.bn:hover span,.bn:focus-visible span{opacity:1}@media(hover:none){.bn span{opacity:1;width:30px;height:30px;bottom:6px;right:6px}.bn span svg{width:15px;height:15px}}
+.bn:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+.lb{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;background:#071a12f7;overscroll-behavior:contain}
+.lb::backdrop{background:#071a12cc}
+.lb .pan{width:100%;height:100%;overflow:auto;display:flex;direction:ltr}
+.lb img{margin:auto;max-width:none;flex:none;width:min(100vw,calc(100dvh*16/9),1344px);height:auto}
+@media(max-width:900px){.lb img{width:max(100vw,980px)}}
+.lb button{position:fixed;top:14px;right:14px;min-width:48px;min-height:48px;padding:0 18px;border:1px solid #d4af37;border-radius:999px;background:#0d2b1f;color:#fff;font:700 15px Cairo,Manrope,sans-serif;cursor:pointer}
+.lb button:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+@media print{.bn span{display:none}}
