@@ -98,3 +98,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 footer a{text-decoration:none}footer a:hover{color:#f3d98f}footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header,.cta,.dl,.more,.moq a{display:none}}
+/* notices */
+.qa{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px)}
+.qa h3{font-size:20px}.qa h2{font-size:clamp(22px,2.4vw,30px)}.qa p{margin-top:12px;color:var(--mute);max-width:95ch}
+#legal .qa{margin-top:0}
+.qa hr{border:0;border-top:1px solid var(--line);margin:30px 0 26px}.qa .rows{margin-top:16px}.qa .cta{margin-top:22px}.qa .fm{font-size:14px;margin-top:10px}.btn.line{border:1px solid var(--line)}
+.ln{flex:1 0 100%}.ln summary,.lnk{display:flex;align-items:center;gap:10px;min-height:44px;width:fit-content;cursor:pointer;color:#f3d98f;font-weight:600;list-style:none}.lnk{flex:1 0 100%}
+.ln summary::-webkit-details-marker{display:none}.ln summary::after{content:"+";font:700 18px/1 Manrope,sans-serif}.ln[open] summary::after{content:"–"}
+.ln summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ln p{line-height:1.85;color:#ffffffbf;max-width:95ch;margin:4px 0 14px}
