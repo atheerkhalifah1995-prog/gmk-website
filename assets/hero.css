@@ -1,0 +1,26 @@
+/* homepage hero with the GMK globe: the empty side of each picture carries the headline */
+#top{background:#062219;min-height:min(100svh,900px);--pt:200px}#top:not(.hastk){--pt:0px}
+#top.hastk .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:226px;padding-bottom:56px;flex:1}
+#top:not(.hastk) .hgrid{padding-top:120px;padding-bottom:56px;flex:1}
+#top .ph{inset:var(--pt) 0 0;background:url(/assets/img/brand/globe-left.webp) left center/cover no-repeat}
+html[lang=en] #top .ph{background-image:url(/assets/img/brand/globe-right.webp);background-position:right center}
+#top .ph::after{display:none}
+#top::after,html[dir=rtl] #top::after{background:linear-gradient(270deg,#04150fd9 0%,#04150f99 40%,#04150f00 58%)}
+html[lang=en] #top::after{background:linear-gradient(90deg,#04150fd9 0%,#04150f99 40%,#04150f00 58%)}
+#top h1{color:#fff;font-size:clamp(32px,4vw,56px)}#top h1 b{color:#d4af37}html[lang=en] #top h1{line-height:1.12}
+#top .kick{color:#d4af37}#top .lede{color:#fff}
+#top .stats span{color:#ffffffd9}#top .stats b{color:#d4af37}
+#top .stats{margin-top:36px}
+.btn.gold{background:#d4af37;color:#071a12}.btn.gold:hover{background:#e6c65a;transform:translateY(-2px)}
+.btn.white{background:#071a1280;color:#fff;border:1.5px solid #fff}.btn.white:hover{background:#fff;color:#071a12}
+.reach{background:#071a12;color:#fff;padding-block:clamp(40px,5vw,72px)}
+.reach .wrap{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.reach .bn{align-self:center}.reach .map{aspect-ratio:auto;min-height:100%;border-radius:14px}
+@media(max-width:900px){
+#top{min-height:0;--pt:212px}#top:not(.hastk){--pt:80px}
+#top.hastk .hgrid{grid-template-columns:minmax(0,1fr);padding-top:432px;padding-bottom:48px}
+#top .ph,html[lang=en] #top .ph{inset:var(--pt) 0 auto;height:206px;background:url(/assets/img/brand/globe-phone.webp) center/auto 112% no-repeat;-webkit-mask:radial-gradient(105px 105px at 50% 50%,#000 93%,#0000);mask:radial-gradient(105px 105px at 50% 50%,#000 93%,#0000)}
+#top:not(.hastk) .hgrid{padding-top:304px;padding-bottom:48px}
+#top::after,html[dir=rtl] #top::after,html[lang=en] #top::after{background:none}
+#top .hcta .btn{flex:1 1 auto;padding-inline:16px;font-size:15.5px;white-space:nowrap}
+.reach .wrap{grid-template-columns:minmax(0,1fr)}.reach .map{aspect-ratio:auto;width:100%;min-height:0;height:62vw}}

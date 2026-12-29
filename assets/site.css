@@ -110,3 +110,5 @@ footer a{text-decoration:none}footer a:hover{color:#f3d98f}footer nav{display:fl
 .qh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 36px;align-items:center}@media(max-width:980px){.qh{grid-template-columns:minmax(0,1fr)}}
 .tbn{margin-top:28px}
 .qa .bn{box-shadow:0 0 0 1px var(--line)}
+
+.wmk{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 0 0 1px #d4af3759;margin-bottom:clamp(36px,5vw,60px)}
