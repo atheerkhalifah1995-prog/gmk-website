@@ -68,6 +68,7 @@ html[dir=rtl] .g small{text-align:right}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin:36px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{border-top:2px solid var(--gold);padding-top:16px;counter-increment:s}
 .steps li::before{content:counter(s);font:800 34px/1.2 Manrope,sans-serif;color:var(--gold)}
+@media(min-width:1001px){.dark .steps:has(li:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .steps h3{font-size:19px;margin:6px 0 8px}.steps p{font-size:15px;color:var(--mute)}.dark .steps p{color:#ffffffb8}
 .docs{margin-top:44px}.docs h3{font-size:20px}
 .docs ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:16px 0 0}
