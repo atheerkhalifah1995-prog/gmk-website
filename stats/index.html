@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>GMK website visits</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon-32.png" sizes="32x32">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--deep:#0d3525;--ink:#10281d;--gold:#d4af37;--pale:#f3d98f;--cream:#fbf7ea;--line:#10281d24;--f:Manrope,Cairo,Arial,sans-serif}
+html[lang=ar]{--f:Cairo,Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--cream);color:var(--ink);font:500 16px/1.6 var(--f);overflow-x:clip}
+.w{max-width:1040px;margin:auto;padding-inline:max(5vw,16px)}
+header{background:var(--deep);color:#fff;padding-block:18px 30px}
+h1{font-size:clamp(21px,4.8vw,28px);line-height:1.3;margin:20px 0 0;font-weight:700;color:var(--pale)}
+.top{display:flex;align-items:center;gap:10px}.top img{display:block;margin-inline-end:auto}
+button{font:700 15px/1.2 var(--f);min-height:44px;border-radius:999px;cursor:pointer;border:1px solid #ffffff40;background:none;color:#fff;padding:0 18px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#071f15;border-radius:999px;padding:4px;margin-top:16px;max-width:440px}
+.sw button{border:0;padding:0 6px;color:#ffffffc9}
+.sw [aria-pressed=true]{background:var(--gold);color:#10281d}
+.big{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 36px;margin-top:22px}
+.big div{display:flex;align-items:baseline;gap:10px}
+.big b{font:800 clamp(64px,19vw,112px)/1 Manrope,Cairo,sans-serif;letter-spacing:-.03em}
+.big div+div b{font-size:clamp(34px,9vw,52px);color:var(--pale)}
+.big span{font-size:18px;font-weight:600}
+.last{margin:12px 0 0;color:#ffffffd9}
+.read{margin:22px 0 8px;min-height:1.6em;color:var(--pale);font-weight:600}
+.chart{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;direction:ltr;border-bottom:1px solid #ffffff59;touch-action:pan-y}
+.chart i{flex:1;background:var(--gold);border-radius:3px 3px 0 0;min-height:2px}
+.chart i.z{background:#ffffff40}
+.chart i.p{align-self:stretch;border-radius:0;background:repeating-linear-gradient(135deg,#ffffff14 0 3px,#0000 3px 9px)}
+.chart i.on{background:#fff}
+.chart em{position:absolute;top:50%;transform:translateY(-50%);margin:auto;width:max-content;max-width:90%;font-style:normal;font-size:14px;text-align:center;color:#ffffffe0;background:var(--deep);padding:2px 10px;border-radius:8px}
+.ax{display:flex;justify-content:space-between;direction:ltr;font-size:13px;color:#ffffffbf;margin-top:6px}html[lang=ar] .ax span{direction:rtl}
+main{padding-block:30px 24px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:34px 56px}
+h2{font-size:20px;line-height:1.4;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+h2 small{font-size:14px;font-weight:500}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:9px 0}
+li b{font:800 18px/1.5 Manrope,Cairo,sans-serif}
+li u{grid-column:1/-1;height:8px;border-radius:4px;background:#10281d14;text-decoration:none;overflow:hidden}
+li u i{display:block;height:100%;background:var(--deep);border-radius:4px}
+li small{font-size:13px;opacity:.78}
+.msg{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:30px;max-width:560px}
+.msg p{margin:0}.msg button{background:var(--deep);border-color:var(--deep);margin-top:14px}
+footer{border-top:1px solid var(--line);padding-block:18px 36px;font-size:14px}
+footer p{margin:0 0 6px;max-width:70ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="top"><img src="/assets/img/brand/logo-gold-108.webp" alt="GMK Group" width="101" height="54"><button id="refresh" type="button" hidden></button><button id="lang" type="button"></button></div>
+  <h1 data-t="title"></h1>
+  <div id="nums" hidden>
+    <div class="sw" id="sw" role="group"><button type="button" data-r="h24" data-t="h24"></button><button type="button" data-r="d7" data-t="d7"></button><button type="button" data-r="d30" data-t="d30"></button></div>
+    <div class="big"><div><b id="visits"></b><span id="visitsW"></span></div><div><b id="views"></b><span id="viewsW"></span></div></div>
+    <p class="last" id="last"></p>
+    <p class="read" id="read" aria-live="polite"></p>
+    <div class="chart" id="chart" role="img"></div><div class="ax"><span id="a0"></span><span id="a1"></span></div>
+  </div>
+  <p class="last" id="state" role="status"></p>
+</div></header>
+<main class="w">
+  <div class="msg" id="msg" hidden><p id="msgT"></p><button type="button" id="again" data-t="again"></button></div>
+  <div class="g" id="lists" hidden>
+    <section><h2><span data-t="countries"></span> <small data-t="approx"></small></h2><ul id="countries"></ul></section>
+    <section><h2 data-t="pages"></h2><ul id="pages"></ul></section>
+    <section><h2 data-t="sources"></h2><ul id="sources"></ul></section>
+    <section><h2 data-t="devices"></h2><ul id="devices"></ul></section>
+  </div>
+</main>
+<footer id="foot" hidden><div class="w"><p data-t="note1"></p><p data-t="note2"></p></div></footer>
+<script>
+{
+// The key is the part of the link after #. Browsers never send that part to any server by themselves; it goes only in the body of the request below.
+const API='https://demouksfoxvbvtknorll.supabase.co/functions/v1/gmk-stats', $=i=>document.getElementById(i), TZ='Asia/Amman';
+const MON={ar:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const T={
+en:{title:'GMK website visits',lang:'عربي',refresh:'Refresh',again:'Try again',range:'Period',h24:'24 hours',d7:'7 days',d30:'30 days',countries:'Countries',approx:'(approximate, from the visitor’s device clock)',pages:'Pages opened',sources:'Where they came from',devices:'Devices',
+ note1:'These are visits, not people: someone who comes twice counts as two visits. Visits from the company and its team count too.',note2:'Counting began on 1 January 2027 at 15:03. All times are Amman time (UTC+3).',
+ loading:'Loading the numbers…',updating:'Updating…',updated:'Numbers as of ',lastV:'Last visit: ',noLast:'No visits recorded yet.',pre:'Before counting began',now:'Now',today:'Today',top:'Busiest: ',none:'No visits in this period.',nothing:'Nothing in this period',at:', ',unknown:'Unknown',ar:'Arabic',en:'English',
+ v:n=>n==1?'visit':'visits',g:n=>n==1?'page opened':'pages opened',c:n=>n?nf.format(n)+(n==1?' visit':' visits'):'no visits',
+ page:{'/':'Homepage','/about/':'About GMK','/capital/':'Capital partnership','/energy/':'Energy and fertilizers','/sugar-ethanol/':'Sugar and ethanol','/steel/':'Iron and steel','/grains-flour/':'Grains and flour','/vegetable-oils/':'Vegetable oils'},
+ dev:{phone:'Phone',tablet:'Tablet',desktop:'Computer'},direct:'Directly, or from a link that gives no source',
+ bad:'This link is not valid. Please ask the person who sent it for a new one.',busy:'Too many requests in a short time. Please wait a few minutes, then try again.',err:'The numbers could not be reached just now. Please try again shortly.',old:'The numbers shown are from the last successful update. '},
+ar:{title:'زيارات موقع GMK',lang:'English',refresh:'تحديث',again:'حاول مرة أخرى',range:'المدة',h24:'24 ساعة',d7:'7 أيام',d30:'30 يومًا',countries:'الدول',approx:'(تقريبية، من توقيت جهاز الزائر)',pages:'الصفحات المفتوحة',sources:'من أين جاؤوا',devices:'الأجهزة',
+ note1:'هذه زيارات وليست عدد أشخاص: من يدخل الموقع مرتين يُحسب زيارتين. وزيارات الشركة وفريقها تُحسب أيضًا.',note2:'بدأ العدّ يوم 1 يناير 2027 الساعة 15:03. كل الأوقات بتوقيت عمّان.',
+ loading:'جارٍ تحميل الأرقام…',updating:'جارٍ التحديث…',updated:'آخر تحديث للأرقام: ',lastV:'آخر زيارة: ',noLast:'لم تُسجّل أي زيارة بعد.',pre:'قبل بدء العدّ',now:'الآن',today:'اليوم',top:'الأكثر: ',none:'لا زيارات في هذه المدة.',nothing:'لا شيء في هذه المدة',at:'، الساعة ',unknown:'غير معروفة',ar:'عربي',en:'إنجليزي',
+ v:n=>({few:'زيارات'})[pr.select(n)]||'زيارة',g:n=>({few:'صفحات مفتوحة'})[pr.select(n)]||'صفحة مفتوحة',c:n=>n==0?'لا زيارات':n==1?'زيارة واحدة':n==2?'زيارتان':nf.format(n)+' '+T.ar.v(n),
+ page:{'/':'الصفحة الرئيسية','/about/':'من نحن','/capital/':'الشراكة الرأسمالية','/energy/':'الطاقة والأسمدة','/sugar-ethanol/':'السكر والإيثانول','/steel/':'الحديد والصلب','/grains-flour/':'الحبوب والدقيق','/vegetable-oils/':'الزيوت النباتية'},
+ dev:{phone:'جوال',tablet:'جهاز لوحي',desktop:'كمبيوتر'},direct:'مباشرة، أو من رابط لا يذكر مصدره',
+ bad:'هذا الرابط غير صالح. اطلب رابطًا جديدًا ممن أرسله إليك.',busy:'طلبات كثيرة خلال وقت قصير. انتظر بضع دقائق ثم حاول مرة أخرى.',err:'تعذّر الوصول إلى الأرقام الآن. حاول مرة أخرى بعد قليل.',old:'الأرقام الظاهرة من آخر تحديث ناجح. '}};
+const nf=new Intl.NumberFormat('en-US'),pr=new Intl.PluralRules('ar');
+let lang='en',range='h24',data=null,busy=false,problem='',t=T.en;
+try{if(localStorage.getItem('gmk-stats-lang')=='ar')lang='ar'}catch(e){}
+const local=s=>new Intl.DateTimeFormat('sv-SE',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(s)).replace(' ','T'); // Amman time, 2027-01-01T15:03
+const day=b=>+b.slice(8,10)+' '+MON[lang][+b.slice(5,7)-1], when=s=>{const b=local(s);return day(b)+t.at+b.slice(11,16)};
+const country=c=>{if(c=='unknown')return t.unknown;try{return new Intl.DisplayNames([lang],{type:'region'}).of(c)}catch(e){return c}};
+function list(id,rows){ // rows: [name, number, small text]; every value goes in as text
+  const max=Math.max(1,...rows.map(r=>r[1]));
+  $(id).replaceChildren(...(rows.length?rows.map(([n,v,s])=>{
+    const li=document.createElement('li'),sp=document.createElement('span'),b=document.createElement('b'),u=document.createElement('u'),i=document.createElement('i');
+    sp.textContent=n;if(s){const m=document.createElement('small');m.textContent=' '+s;sp.append(m)}
+    b.textContent=nf.format(v);i.style.width=v/max*100+'%';u.append(i);li.append(sp,b,u);return li}):[Object.assign(document.createElement('li'),{textContent:t.nothing})]))}
+function draw(){
+  t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.title=t.title;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t[e.dataset.t];
+  $('refresh').textContent=t.refresh;$('lang').textContent=t.lang;$('lang').lang=lang=='ar'?'en':'ar';$('sw').setAttribute('aria-label',t.range);
+  for(const b of $('sw').children)b.setAttribute('aria-pressed',b.dataset.r==range);
+  $('nums').hidden=$('lists').hidden=$('foot').hidden=$('refresh').hidden=!data;$('msg').hidden=!problem;$('again').hidden=problem=='bad';
+  $('msgT').textContent=problem?(data?t.old:'')+t[problem]:'';$('refresh').disabled=$('again').disabled=busy;
+  $('state').textContent=busy?(data?t.updating:t.loading):data?t.updated+when(data.now):'';
+  if(!data)return;
+  const r=data.ranges[range],hour=r.unit=='hour',n=r.series.length;
+  $('visits').textContent=nf.format(r.visits);$('visitsW').textContent=t.v(r.visits);$('views').textContent=nf.format(r.views);$('viewsW').textContent=t.g(r.views);
+  $('last').textContent=data.last_visit?t.lastV+when(data.last_visit):t.noLast;
+  // hours or days that ended before counting began are marked, never shown as zero
+  const st=local(data.started),first=hour?st.slice(0,13)+':00':st.slice(0,10)+'T00:00',max=Math.max(1,...r.series.map(s=>s[1])),pre=r.series.filter(s=>s[0]<first).length;
+  $('chart').replaceChildren(...r.series.map(([b,v])=>{const i=document.createElement('i');i.className=b<first?'p':v?'':'z';if(b>=first)i.style.height=v/max*100+'%';return i}));
+  if(pre/n>.5){const em=document.createElement('em');em.textContent=t.pre;em.style.left='0';em.style.right=(1-pre/n)*100+'%';$('chart').append(em)}
+  const lab=b=>hour?day(b)+t.at+b.slice(11):day(b),say=s=>lab(s[0])+': '+(s[0]<first?t.pre:t.c(s[1]));
+  $('a0').textContent=lab(r.series[0][0]);$('a1').textContent=hour?t.now:t.today;
+  const idle=r.visits?t.top+say(r.series.reduce((a,s)=>s[1]>a[1]?s:a,r.series[n-1])):t.none,C=$('chart');
+  $('read').textContent=idle;C.setAttribute('aria-label',idle);
+  C.onpointermove=C.onpointerdown=e=>{const q=C.getBoundingClientRect(),k=Math.min(n-1,Math.max(0,Math.floor((e.clientX-q.left)/q.width*n)));C.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j==k&&!x.classList.contains('p')));$('read').textContent=say(r.series[k])};
+  C.onpointerleave=()=>{C.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));$('read').textContent=idle};
+  list('countries',r.countries.map(c=>[country(c.country),c.visits]).filter(c=>c[1]));
+  const pg={};for(const p of r.pages){const m=/^(\S+) \((ar|en)\)$/.exec(p.page)||[0,p.page,''],k=m[1].replace(/^\/en\//,'/');(pg[k]??={ar:0,en:0,n:0}).n+=p.views;if(m[2])pg[k][m[2]]+=p.views}
+  list('pages',Object.entries(pg).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>[t.page[k]||k,v.n,v.ar&&v.en?`(${t.ar} ${nf.format(v.ar)}, ${t.en} ${nf.format(v.en)})`.replace(', ',lang=='ar'?'، ':', '):`(${v.en?t.en:t.ar})`]));
+  list('sources',r.sources.map(s=>[s.source=='direct'?t.direct:s.source,s.visits]));
+  list('devices',Object.entries(r.devices).filter(d=>d[1]).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[t.dev[k]||k,v]))}
+async function load(){
+  if(busy)return;const key=location.hash.slice(1);
+  if(!/^[A-Za-z0-9]{32}$/.test(key)){data=null;problem='bad';draw();return}
+  busy=true;draw();
+  try{const r=await fetch(API,{method:'POST',body:key,headers:{'Content-Type':'text/plain'},credentials:'omit',cache:'no-store'});
+    if(r.status==403){data=null;problem='bad'}else if(r.status==429)problem='busy';else if(!r.ok)problem='err';
+    else{const d=await r.json();if(d?.ranges?.h24&&d.ranges.d7&&d.ranges.d30){data=d;problem=''}else problem='err'}
+  }catch(e){problem='err'}
+  busy=false;draw()}
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b){range=b.dataset.r;draw()}};
+$('lang').onclick=()=>{lang=lang=='ar'?'en':'ar';try{localStorage.setItem('gmk-stats-lang',lang)}catch(e){}draw()};
+$('refresh').onclick=$('again').onclick=load;addEventListener('hashchange',()=>{data=null;load()});
+load();
+}
+</script>
+</body>
+</html>
