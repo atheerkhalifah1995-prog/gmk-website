@@ -32,7 +32,12 @@ header{position:fixed;inset-inline:0;top:0;z-index:50;background:#0d2b1ff2;box-s
 /* hero: the sector's banner, whole, then its title and actions */
 .hero{position:relative;color:#fff;background:#071a12;padding-top:76px}
 .hbn{padding-top:clamp(16px,2.4vw,30px)}.hbn .bn{width:min(100%,max(620px,calc((100svh - 76px - 130px)*16/9)));margin-inline:auto}
-@media(min-width:761px){.dup{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* product pages: the card's own picture first, whole; the information banner comes after the key facts */
+.hpx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(24px,3.4vw,48px)}
+.hpx .hin{order:-1;padding-block:0}.hpx h1{font-size:clamp(32px,3.6vw,46px)}
+.hpic{display:block;width:100%;height:auto;border-radius:18px}
+.hfx .facts{max-width:none}.hfx+.hbn{padding-block:clamp(30px,4vw,52px) clamp(34px,5vw,64px)}
+@media(max-width:900px){.hpx{grid-template-columns:minmax(0,1fr);padding-top:0;gap:22px}.hpx .hin{order:0}.hpic{width:100vw;max-width:none;margin-inline:calc(50% - 50vw);border-radius:0}}
 .hin{padding-block:clamp(22px,3vw,40px) clamp(28px,4vw,52px)}
 .crumb{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:14px;color:#ffffffa6;margin-bottom:22px}.crumb a{text-decoration:none}.crumb a:hover{color:#f3d98f}
 .hero h1{font-size:clamp(32px,4.6vw,58px);max-width:14em}
@@ -82,7 +87,7 @@ html[dir=rtl] .g small{text-align:right}
 @media(max-width:860px){.dl .wrap{grid-template-columns:minmax(0,1fr)}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
 .more a{position:relative;display:flex;align-items:end;min-height:150px;border-radius:18px;overflow:hidden;isolation:isolate;color:#fff;text-decoration:none;font-weight:700;line-height:1.5;padding:16px}
-.more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}.more a:hover img{transform:scale(1.06)}
+.more img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;z-index:-2;transition:transform .8s}.more a:hover img{transform:scale(1.06)}
 .more a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#071a1226,#071a12f0)}
 /* about */
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:start}
